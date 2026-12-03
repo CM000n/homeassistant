@@ -257,7 +257,7 @@ script:
                   entity_id: "{{ tts_lautsprecher }}"
                 data:
                   message: "{{ g.satz }}"
-                  tts_entity_id: tts.piper
+                  tts_entity_id: tts.phonon
                   use_pre_announce: false
 
   geraete_stumm:

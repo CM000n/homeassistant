@@ -45,7 +45,8 @@ sonos_say:
         volume_level: "{{ volume }}"
     - action: tts.speak
       data:
-        entity_id: "{{ sonos_entity }}"
+        entity_id: tts.phonon
+        media_player_entity_id: "{{ sonos_entity }}"
         message: "{{ message }}"
     - delay: "{{ delay }}"
     - action: sonos.restore
@@ -834,5 +835,5 @@ geraete_melden:
                 entity_id: "{{ tts_lautsprecher }}"
               data:
                 message: "{{ g.satz }}"
-                tts_entity_id: tts.google_ubersetzer_de_de_google_translate_de_de
+                tts_entity_id: tts.phonon
                 use_pre_announce: false

@@ -11,7 +11,6 @@ Home Assistant is an incredibly powerful open-source platform for automating sma
 3. [Installed componentents](#installed_components)
     1. [Core integrations](#core_integrations)
     2. [Custom integrations](#integration)
-    3. [Lovelace plugins](#plugin)
 
 
 ## Introduction <a name="introduction"></a>
@@ -273,30 +272,11 @@ Integrations | Configuration
 [<img src="https://brands.home-assistant.io/_/{{integration.key}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{integration.key}}/dark_icon.png#gh-dark-mode-only)[<img src="https://brands.home-assistant.io/_/{{integration.key}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{integration.key}}/icon.png#gh-light-mode-only) [{{integration.name}}](https://home-assistant.io/integrations/{{integration.key}}) | {% if integration.configuration is defined %} ["{{integration.configuration}}"]({{integration.configuration}}) {% else %} [<img src="https://my.home-assistant.io/badges/config_flow_start.svg" height="24"/>](https://my.home-assistant.io/redirect/config_flow_start?domain={{integration.key}}) {% endif %}
 {% endfor -%}
 
-{%- set custom_categories = [
-    {
-        "key": "integration",
-        "name": "Custom integrations"
-    },
-    {
-        "key": "plugin",
-        "name": "Lovelace plugins"
-    },
-    {
-        "key": "theme",
-        "name": "Themes"
-    }
-] %}
 
-{% for category in custom_categories -%}
-{%- set entries = hacs_components | selectattr("category", "eq", category.key) | selectattr("installed", "eq", True) | list -%}
-{% if entries | count != 0 %}
+### Custom integrations that I use <a name="integration"></a>
 
-### The {{category.name}} that I use <a name="{{category.key}}"></a>
-{{category.name}} | Description | Version
---|--|-- {% for entry in entries -%}
-{% if entry.installed %}
-{% if entry.category == "integration" -%} [<img src="https://brands.home-assistant.io/_/{{entry.domain}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{entry.domain}}/dark_icon.png#gh-dark-mode-only)[<img src="https://brands.home-assistant.io/_/{{entry.domain}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{entry.domain}}/icon.png#gh-light-mode-only) {%- endif %} [{{entry.name}}]({{entry.documentation}}) | _{{entry.description}}_ | {{entry.installed_version}} {% endif -%}
-{%- endfor -%}
-{% endif -%}
-{%- endfor %}
+Custom integrations | Version
+--|--
+{% for entry in custom_components | sort(attribute="name") -%}
+[<img src="https://brands.home-assistant.io/_/{{entry.domain}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{entry.domain}}/dark_icon.png#gh-dark-mode-only)[<img src="https://brands.home-assistant.io/_/{{entry.domain}}/icon.png" height="24"/>](https://brands.home-assistant.io/_/{{entry.domain}}/icon.png#gh-light-mode-only) {% if entry.documentation %}[{{entry.name}}]({{entry.documentation}}){% else %}{{entry.name}}{% endif %} | {{entry.version}}
+{% endfor -%}
